@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -16,6 +17,14 @@ import {
 
 export default function SideMenu() {
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  function handleLogout() {
+    if (loading) return;
+
+    setLoading(true);
+    window.location.href = "/logout";
+  }
 
   return (
     <>
@@ -60,7 +69,7 @@ export default function SideMenu() {
               </Item>
 
               <Item href="/perfil" icon={<User size={20} />}>
-                Perfil  
+                Perfil
               </Item>
 
               <div className="my-6 border-t border-white/10" />
@@ -76,11 +85,17 @@ export default function SideMenu() {
             </nav>
 
             <div className="mt-auto">
-
-              <Item href="/logout" icon={<LogOut size={20} />}>
-                Cerrar sesión
-              </Item>
-
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loading}
+                className="flex w-full items-center gap-4 rounded-2xl px-4 py-4 text-white/75 transition hover:bg-white/5 hover:text-white disabled:opacity-50"
+              >
+                <LogOut size={20} />
+                <span>
+                  {loading ? "Cerrando sesión..." : "Cerrar sesión"}
+                </span>
+              </button>
             </div>
 
           </aside>
